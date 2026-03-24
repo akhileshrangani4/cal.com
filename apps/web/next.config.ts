@@ -236,6 +236,7 @@ const nextConfig = (phase: string): NextConfig => {
     experimental: {
       optimizePackageImports: ["@calcom/ui"],
     },
+    devIndicators: false,
     productionBrowserSourceMaps: true,
     transpilePackages: [
       "@calcom/app-store",

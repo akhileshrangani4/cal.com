@@ -13,6 +13,7 @@ import "../styles/globals.css";
 import { AppRouterI18nProvider } from "./AppRouterI18nProvider";
 import { Providers } from "./providers";
 import { SpeculationRules } from "./SpeculationRules";
+import { TamboChat } from "./TamboChat";
 
 const interFont = Inter({ subsets: ["latin"], variable: "--font-sans", preload: true, display: "swap" });
 const calFont = localFont({
@@ -165,7 +166,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
         <Providers isEmbed={isEmbed} nonce={nonce} country={country}>
           <AppRouterI18nProvider translations={translations} locale={locale} ns={ns}>
-            {children}
+            <div className="flex h-screen overflow-hidden w-full">
+              <main className="flex-1 min-w-0 overflow-auto">{children}</main>
+              <TamboChat />
+            </div>
           </AppRouterI18nProvider>
         </Providers>
       </body>
