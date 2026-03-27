@@ -652,6 +652,10 @@ export const TextEditor = React.forwardRef<TamboEditor, TextEditorProps>(
         if (e.key === "Enter" && !e.shiftKey && value.trim()) {
           e.preventDefault();
           void onSubmit(e as React.FormEvent);
+          // Clear editor content immediately after submit
+          setTimeout(() => {
+            onChange("");
+          }, 0);
           return;
         }
         onKeyDown?.(e);
